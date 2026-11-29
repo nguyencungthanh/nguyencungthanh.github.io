@@ -1,48 +1,131 @@
 ---
-title: "Logarithmic-Free Moment and Generalization Bounds for Uniformly Stable Algorithms"
+title: "Algorithmic Stability I: Concentration in Hilbert Space"
 status: preprint
 authors:
   - Thanh Nguyen-Cung
   - Binh T. Nguyen 
 venue: Plan Submit to COLT 2027
 date:
-paper_url: https://arxiv.org/pdf/2608.09870
+paper_url: https://arxiv.org/pdf/2608.09870 
 ---
 
 ## Research Question
 
-Can the extra $\log n$ factor in moment and high-probability generalization bounds for uniformly stable algorithms be removed without strengthening the assumptions? The paper addresses this upper-bound question posed by [Bousquet, Klochkov, and Zhivotovskiy](https://proceedings.mlr.press/v125/bousquet20b/bousquet20b.pdf).
+[Bousquet, Klochkov, and Zhivotovskiy](https://proceedings.mlr.press/v125/bousquet20b/bousquet20b.pdf) posed the question whether the extra $\log n$ factor in moment and high-probability generalization bounds for uniformly stable algorithms be removed without strengthening the original assumptions? More broadly, can we establish sharp, dimension-free concentration inequalities for Hilbert-valued dependent random variables with heterogeneous coordinate sensitivities, and apply these inequalities to improve generalization and excess-risk guarantees for learning and optimization algorithms? 
+
 
 ## Abstract
 
-Uniform stability is a classical tool for controlling the generalization error of a learning algorithm. Bousquet, Klochkov, and Zhivotovskiy \cite{bkz2020} showed that the problem can be reduced to a moment inequality for a sum of weakly interacting functions of independent random variables. Their bound contains an additional factor $\log n$, and they asked whether this factor can be removed. We answer this upper-bound question affirmatively. More specifically, let $Z=(Z_1,\ldots,Z_n)$ have independent coordinates and let $g_i(Z)$ satisfy
-$\mathbb{E}[g_i(Z)\mid Z_{-i}]=0,  \|{\mathbb{E}[g_i(Z)\mid Z_i]}\|\le M,$ for every $i = 1, \ldots, n,$
-where $Z_{-i}$ denotes all coordinates except $Z_i$. Assume additionally that changing any coordinate $Z_j$, $j\neq i$, changes $g_i$ by at most $\beta$, we prove that, for every $p\ge2$,
-
-$$
-\left\\|\sum_{i=1}^n g_i(Z)\right\\|_{L_p}
-\le 16pn\beta+M\sqrt{2pn}.
-$$
-
-This removes the $\log n$ factor from the previous bound and matches the lower bound of Bousquet, Klochkov, and Zhivotovskiy up to universal constants in the range covered by their construction.
-Our proof first establishes the required estimate on the Rademacher cube, then transfers it to arbitrary product distributions by a two-copy randomization argument.
+We study concentration for sums of $n$ dependent random variables taking values in a separable Hilbert space and constructed from independent observations. Under two conditional centering conditions, we show that the $L_p$ norm of their sum is bounded by $15p\|\Omega\|_F$ for every $p\ge2$, where $\Omega$ is the matrix of coordinate sensitivities. We establish lower bounds matching this estimate up to universal constants for every sensitivity matrix at $p=2$ and for uniform sensitivities throughout $2\le p\le n$. For deterministic uniformly stable algorithms with bounded losses, we establish matching moment and tail bounds. We derive generalization bounds for losses and gradients that remove the factor $\log n$ from the stability term of previous bounds and replace population second moments by variances in the sampling term. For randomized algorithms under mean square uniform stability, the same improvements hold for the conditional root mean square of the generalization gap, with high probability over the training sample. For Lipschitz losses, we remove the factor $\log n$ from existing excess-risk bounds for approximate strongly convex empirical minimization and extend these bounds to empirical quadratic growth relative to the minimizer set, without assuming stability of the selected minimizers. Separately, under empirical Polyak--Łojasiewicz conditions, we establish bounds for all smooth empirical minimizers without requiring population strong convexity, population gradient domination, or stability of the selected minimizers. These bounds yield an excess-risk rate of $O(1/n^2)$ at fixed confidence in the low-noise regime. 
 
 ## What This Paper Does
 
-**Approach.** The paper decomposes each summand into an independent fluctuation and a doubly centered interaction. It controls the interactions through exponential moments on the Rademacher cube, with a fixed-point counting argument replacing the multiscale decomposition responsible for the previous logarithmic loss. A two-copy randomization then extends the estimate to arbitrary product distributions
+**Approach.** We develop an operator-theoretic concentration framework on arbitrary product probability spaces, combining Hoeffding decompositions, mixed coordinate replacement operators, variational decomposition, weak-type $(1,1)$ estimates, Marcinkiewicz interpolation, and $L_p$–$L_q$ duality. Unlike previous approaches that rely on dyadic decompositions, our framework captures coordinate interactions through a weighted operator on the product space, thereby eliminating the extraneous $\log n$ factor and accommodating nonuniform coordinate sensitivities. 
 
-**Main result.** Under the conditional-centering assumptions, with conditional-mean bound $M$ and cross-coordinate sensitivity $\beta$, the paper proves
+**Main result.** Let $h_1,\ldots,h_n$ be Hilbert-valued random variables satisfying the double-centering conditions
 
 $$
-\left \\| \sum_{i=1}^n g_i(Z)\right\\|_{L_p} \le 16pn\beta+M\sqrt{2pn}
+\mathbb{E}[h_i(S)\mid Z_i]=0,
+\qquad
+\mathbb{E}[h_i(S)\mid S_{-i}]=0.
 $$
 
-for every $ p\ge2$. This matches the existing moment lower bound up to universal constants for $\kappa\le p\le n$, where $\kappa$ is an absolute constant. For a $\gamma$-uniformly stable learner trained on \$n\$ i.i.d. observations with loss \$0\le\ell\le L\$, it yields $$ \|R(A_S)-R_{\mathrm{emp}}(A_S) \|\lesssim \gamma \log(e^2/\delta) + L\sqrt{\log(e^2/\delta)/n}$$ with probability at least $1-\delta$.
+If replacing coordinate $j$ changes $h_i$ by at most $\gamma_{ij}$ in Hilbert norm, we establish
 
-**Why it matters.** Understanding how algorithmic stability controls the gap between empirical and population risks is a central question in statistical learning theory. By eliminating an unnecessary $\log n$ factor, this work establishes a sharper high-probability generalization bound of $O(\gamma\log(e/\delta)+L\sqrt{\log(e/\delta)/n})$ without imposing stronger assumptions, advancing our theoretical understanding of stability generalization.
+$$
+\left\|\sum_{i=1}^n h_i(S)\right\|_{L_p}
+\le 15p\|\Omega\|_F,
+\qquad p\ge2,
+$$
+
+where $\Omega=(\gamma_{ij})$ is the coordinate sensitivity matrix with zero diagonal. This bound is independent of the dimension of the underlying Hilbert space and accommodates heterogeneous interactions between coordinates.
+
+We establish the sharpness of the concentration inequalities through matching lower bounds, demonstrating that the logarithmic-free rates are optimal up to universal constants in the corresponding regimes.
+
+**Applications to statistical learning.** For deterministic learning algorithms, our framework establishes refined high-probability generalization bounds for Hilbert-valued statistics, including losses, excess losses, and gradients. Specifically, for a bounded statistic $F(S,Z)$ with coordinate-dependent stability parameters, we obtain
+
+$$
+\|\Delta(S)\|
+\lesssim
+\gamma_{\mathrm{rms}}\log(1/\delta)
++
+\sqrt{
+\frac{\operatorname{Var}_Z(F(S,Z))
+\log(1/\delta)}{n}
+}
++
+\frac{M\log(1/\delta)}{n},
+$$
+
+with probability at least $1-\delta$. This simultaneously removes the extraneous $\log n$ factor from the stability term and improves the sampling term by retaining the population variance. For randomized algorithms under mean-square uniform stability, the same framework controls the conditional root mean square of the generalization gap, with high probability over the training sample.
+
+**Applications to optimization.** We establish improved excess-risk guarantees for empirical risk minimization and gradient-based optimization methods under weaker geometric assumptions.
+
+For Lipschitz losses satisfying empirical quadratic growth with parameter $\lambda$, we obtain, with probability at least $1-\delta$,
+
+$$
+R(A(S))-R^\star
+\lesssim
+\frac{L_\ell^2\log(e/\delta)}{\lambda n}
++
+L_\ell\sqrt{\frac{\Delta_{\mathrm{opt}}(S)}{\lambda}},
+$$
+
+where $\Delta_{\mathrm{opt}}(S)$ is the realized empirical optimization error. This result removes the extraneous $\log n$ factor from the statistical term and all logarithmic factors from the optimization term, without requiring population quadratic growth or stability of the selected empirical minimizers. For strongly convex Lipschitz losses, it yields the optimal statistical rate of $O(1/n)$ at fixed confidence.
+
+Separately, for nonnegative smooth losses under empirical Polyak–Łojasiewicz (PL) conditions, we establish a dimension-free excess-risk bound that holds simultaneously for all unconstrained empirical minimizers:
+
+$$
+R(\widehat w)-R^\star
+\lesssim
+\frac{Lv_\star\log(e/\delta)}{\mu^2 n}
++
+\frac{LG^2\log^2(e/\delta)}{\mu^2 n^2},
+$$
+
+where $v_\star$ is the stochastic gradient variance at a population minimizer, $G$ bounds the stochastic gradient norm at that minimizer, and $\mu$ is the empirical PL parameter. The result accommodates nonconvex objectives and multiple empirical minimizers without requiring population strong convexity, population gradient domination, or algorithmic stability of the selected minimizers. In particular, it achieves a fast excess-risk rate of $O(1/n^2)$ at fixed confidence in the low-noise regime $v_\star=O(1/n)$, with bounded structural parameters. We also establish guarantees for constrained empirical minimization under appropriate normal-cone PL and self-bounding conditions.
+
+For weighted projected subgradient descent with strongly convex Lipschitz losses, we obtain
+
+$$
+R(\bar w_{S,T})-R^\star
+\lesssim
+\frac{L_\ell^2}{\lambda}
+\left(
+\frac{\log(e/\delta)}{n}
++
+\frac{1}{\sqrt T}
+\right).
+$$
+
+For unconstrained gradient descent under the aforementioned empirical PL and smoothness assumptions, we establish
+
+$$
+\begin{aligned}
+R(w_T)-R^\star
+\lesssim {}&
+\frac{Lv_\star\log(e/\delta)}{\mu^2 n} +
+\frac{LG^2\log^2(e/\delta)}{\mu^2 n^2} + 
+\frac{L}{\mu}
+\left(1-\frac{\mu}{L}\right)^T
+\Delta_{\mathrm{opt}}(w_0;S),
+\end{aligned}
+$$
+
+where $\Delta_{\mathrm{opt}}(w_0;S)$ denotes the initial empirical suboptimality. These guarantees explicitly separate statistical error from optimization error, showing how gradient-based methods attain the corresponding statistical rates without requiring stronger stability assumptions or contraction of the gradient descent update.
+
+**Why it matters.** This work closes a gap in the theory of algorithmic stability by establishing worst-case optimal generalization rates without the logarithmic dependence on sample size. Beyond resolving the original open questions, it provides a unified concentration framework for scalar and Hilbert-valued statistics, deterministic and randomized learning algorithms, and convex and nonconvex optimization problems. The results also demonstrate that strong statistical guarantees can be obtained without requiring the stability of individual empirical minimizers, broadening the applicability of stability-based learning theory.
 
 ## My Contribution
 
-- **Resolved an open problem in statistical learning theory** by eliminating the unnecessary $\log n$ factor in moment bounds for weakly interacting random variables, establishing sharp bounds matching known lower bounds up to universal constants in the applicable regime.
-- **Developed a novel concentration analysis** combining double-centering, exponential-moment estimates, fixed-point counting on the Rademacher cube, and two-copy randomization to establish logarithmic-free moment inequalities for general product distributions.
-- **Established improved high-probability generalization bounds** for uniformly stable learning algorithms, achieving $O(\gamma\log(1/\delta)+L\sqrt{\log(1/\delta)/n})$ without additional assumptions, thereby removing the logarithmic dependence on sample size.
+- **Resolved two open problems in statistical learning theory** by eliminating the extraneous $\log n$ factor from moment and high-probability generalization bounds, without strengthening the original assumptions.
+
+- **Developed a new operator-theoretic concentration framework** combining Hoeffding decompositions, mixed coordinate replacement operators, variational decomposition, weak-type estimates, and Marcinkiewicz interpolation to establish dimension-free concentration inequalities on arbitrary product probability spaces.
+
+- **Established sharpness through matching lower bounds** for heterogeneous coordinate sensitivities at $p=2$, uniform sensitivities throughout $2\le p\le n$, and worst-case moment and tail bounds for deterministic uniformly stable learning algorithms.
+
+- **Derived refined generalization guarantees for deterministic and randomized learning algorithms**, improving both the stability and sampling terms in prior bounds for losses and gradients.
+
+- **Established improved excess-risk guarantees for empirical risk minimization and gradient-based optimization methods**, accommodating nonconvex objectives and multiple empirical minimizers without requiring stability of the selected minimizers, and achieving fast excess-risk rates of $O(1/n^2)$ at fixed confidence in the low-noise regime.
+
+- **Identified limitations in existing stability-based optimization analyses** by constructing counterexamples to previously claimed gradient-stability and excess-risk guarantees under Polyak–Łojasiewicz conditions.
