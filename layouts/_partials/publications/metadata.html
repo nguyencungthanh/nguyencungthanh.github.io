@@ -14,6 +14,13 @@
     {{ if not (or (urls.Parse .).IsAbs (strings.HasPrefix . "/")) }}
       {{ $paperURL = printf "%s%s" $.RelPermalink . }}
     {{ end }}
-    <a class="pub-link" href="{{ $paperURL }}" aria-label="{{ printf "Read the paper: %s" $.Title }}">[<span class="pub-link-label">pdf</span>]</a>
+    {{ $paperLabel := $.Params.paper_url_label | default "pdf" }}
+    {{ with $.Params.paper_pdf }}
+      <span class="pub-link">[<a class="pub-link-label" href="{{ $paperURL }}">{{ $paperLabel }}</a>,
+        <a class="pub-link-label" href="{{ printf "%s%s" $.RelPermalink . }}"
+           aria-label="{{ printf "Read the PDF: %s" $.Title }}">pdf</a>]</span>
+    {{ else }}
+      <a class="pub-link" href="{{ $paperURL }}" aria-label="{{ printf "Read the paper: %s" $.Title }}">[<span class="pub-link-label">{{ $paperLabel }}</span>]</a>
+    {{ end }}
   {{ end }}
 </div>

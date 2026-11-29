@@ -5,7 +5,7 @@ mode: manual
 order:
   - lora-neurips
   - mean-estimation 
-  - uniformly-stable-algorithm
+  - algorithmic-stability-I
   - kreiss-bound
   - generalized-growth 
   - fishery-bifurcation

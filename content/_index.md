@@ -5,7 +5,7 @@ noWebmentions: true
 selectedPublications:
   - /publications/lora-neurips
   - /publications/mean-estimation
-  - /publications/uniformly-stable-algorithm
+  - /publications/algorithmic-stability-I
   - /publications/kreiss-bound
 favoritePosts:
   - /posts/2026/04/29/real-analytic-function-hilbert-space

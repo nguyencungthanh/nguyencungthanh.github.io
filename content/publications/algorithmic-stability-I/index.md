@@ -6,7 +6,9 @@ authors:
   - Binh T. Nguyen 
 venue: Plan Submit to COLT 2027
 date:
-paper_url: https://arxiv.org/pdf/2608.09870 
+paper_url: https://arxiv.org/pdf/2608.09870
+paper_url_label: arXiv (old version)
+paper_pdf: Algorithmic_Stability_I.pdf
 ---
 
 ## Research Question
