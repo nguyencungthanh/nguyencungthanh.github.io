@@ -2,33 +2,14 @@
 title: Metric space
 date: 2025-10-05
 update: 2026-01-18
-categories:
-  - writings
+blogs:
+  - mathematic
 tags:
   - functional analysis 
   - metric space
 ---
 
-<script>
-window.MathJax = {
-    loader: {load: ['[tex]/ams']},
-    tex: {
-        inlineMath: [['$','$'], ['\\(','\\)']],
-        packages: {'[+]': ['ams']}
-    },
-    svg: {fontCache: 'global'},
-    useLabelIds: true
-};
-</script>
-<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 <!--more-->
-<style>
-mjx-container[jax="SVG"][display="true"] {
-  display: block;
-  text-align: center;
-  margin: 1em auto;
-}
-</style>
 
 ## 1. Definition
 -- A metric space is a pair $(X, d)$, where $X$ is a set and $d$ is a metric on $X$ (or distance function on $X$), that is a function defined on $X \times X$ such that for all $x, y, z \in X$, we have

@@ -1,8 +1,8 @@
 ---
 title: Abstract measure theory 
 date: 2026-05-02
-categories:
-  - writings
+blogs:
+  - mathematic
 tags:
   - measure theory 
   - lebesgue integral 

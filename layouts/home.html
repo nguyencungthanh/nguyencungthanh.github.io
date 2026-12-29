@@ -21,7 +21,7 @@
   {{ end }}
 
   <div class='h-feed'>
-    {{- $recent_pages := where .Site.RegularPages "Params.categories" "intersect" (slice "writings" "projects" "random-thought") -}}
+    {{- $recent_pages := where .Site.RegularPages "Params.blogs" "intersect" (slice "mathematic" "project" "random-thought") -}}
     {{- $recent_pages = first 5 ($recent_pages.ByDate.Reverse) -}}
 
     <h2 id="freshly-planted">
@@ -31,7 +31,7 @@
     {{- if $recent_pages -}}
       {{- partial "logs" (dict "Pages" $recent_pages "WithMicroformats" true) -}}
     {{- else -}}
-      <p>No posts found in writings or projects.</p>
+      <p>No blog posts found.</p>
     {{- end -}}
   </div>
 

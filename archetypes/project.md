@@ -1,8 +1,8 @@
 ---
 title: Project Title
 date: {{ .Date }}
-categories:
-- projects
+blogs:
+- project
 tags:
 - example
 ---

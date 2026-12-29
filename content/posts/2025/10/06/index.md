@@ -1,15 +1,13 @@
 ---
 title: Lời giải một bài toán phương trình hàm 
 date: 2025-10-06
----
-build:
-  list: never
-  render: never
----
-categories:
-  - writings
-tags:
-  - Functional Equation
+# build:
+#   list: never
+#   render: never
+# blogs:
+#   - mathematic
+# tags:
+#   - Functional Equation
 ---
 
 <!--more-->

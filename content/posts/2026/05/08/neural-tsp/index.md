@@ -1,8 +1,8 @@
 ---
 title: Neural Travelling Sales Man
 date: 2026-05-08
-categories:
-  - projects 
+blogs:
+  - project
 tags:
   - Reinforcement Learning 
 draft: True

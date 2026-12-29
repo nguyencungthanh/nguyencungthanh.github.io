@@ -3,8 +3,8 @@ title: A note on Fourier–Walsh Analysis on the Boolean Cube
 date: 2026-10-29
 slug: fourier-walsh-analysis-on-the-boolean-cube
 description: From measure spaces and L2 geometry to the Walsh basis, Fourier expansions, Parseval's identity, and approximation on the Boolean cube.
-categories:
-  - writings
+blogs:
+  - mathematic
 tags:
   - fourier analysis
   - boolean functions

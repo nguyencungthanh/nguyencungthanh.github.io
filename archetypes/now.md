@@ -1,8 +1,8 @@
 ---
 title: "Recently in {{ now.Format "January" }} '{{ now.Format "06" }}"
 date: {{ .Date }}
-categories:
-- writings
+blogs:
+- mathematic
 tags:
 - now
 ---

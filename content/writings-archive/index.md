@@ -2,6 +2,6 @@
 title: Writings Archive
 noIndex: true
 layout: tabular
-layoutPage: /categories/writings/
+layoutPage: /blogs/mathematic/
 url: /writings/archive/
 ---

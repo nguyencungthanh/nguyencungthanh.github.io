@@ -8,8 +8,8 @@ location:
   locality: Eindhoven
   region: North Brabant
   country: Netherlands
-categories:
-  - writings
+blogs:
+  - mathematic
 syndication:
   - https://fosstodon.org/@hacdias/114951980630802096
   - https://bsky.app/profile/hacdias.com/post/3lvcxwqzr4j2k

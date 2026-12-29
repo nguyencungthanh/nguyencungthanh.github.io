@@ -92,8 +92,8 @@ required Atom entry fields. External URLs are not fetched.
 `--font-ui` and `--font-display` currently select Literata for general reading,
 navigation, controls, page headings, and the site identity. Source Sans 3 remains
 available for small Canvas labels.
-`--font-math` selects STIX Two Text for articles with category `writings`
-or `projects`; `layouts/single.html` adds the `mathematics-post` class. Random
+`--font-math` selects STIX Two Text for articles in `mathematic` or `project`.
+`layouts/single.html` adds the `mathematics-post` class. Random
 Thought uses the general reading family and its language selector.
 
 Technical article previews use the same reading face through `mathematics-card`
@@ -119,8 +119,8 @@ runtime Google Fonts requests. MathJax's TeX SVG output remains independent.
 | Euler geometry, projection, and Canvas renderer | `assets/js/decorations/euler-scene.js` |
 | Hat geometry and analytic Fourier coefficients | `assets/js/decorations/fourier-hat-model.js` |
 | Separate x/y epicycles and progressive hat outline | `assets/js/decorations/fourier-hat.js` |
-| Mathematics responsive placement and palette | `content/categories/writings/styles.css` |
-| Neural network appearance | `content/categories/projects/styles.css` |
+| Mathematics responsive placement and palette | `content/blogs/mathematic/styles.css` |
+| Neural network appearance | `content/blogs/project/styles.css` |
 
 The left Euler scene projects coordinates `(phase, real, imaginary)` using the
 editable coefficients in `project`. The moving complex point has

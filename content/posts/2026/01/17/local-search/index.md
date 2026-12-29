@@ -2,8 +2,8 @@
 title: Local Search
 date: 2026-01-17
 update: 2026-01-18
-categories:
-  - projects
+blogs:
+  - project
 tags:
   - Heuristic Algorithm
 ---

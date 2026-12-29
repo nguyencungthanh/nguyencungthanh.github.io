@@ -1,7 +1,7 @@
 ---
 title: Mathematic Posts
 description: My blog posts.
-slug: writings
+slug: mathematic
 aliases:
   - /articles/
   - /fragments/

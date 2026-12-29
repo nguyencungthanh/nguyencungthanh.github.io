@@ -1,8 +1,8 @@
 ---
 title: Neural Networks
 date: 2026-05-26
-categories:
-  - projects 
+blogs:
+  - project
 tags:
   - Neural Networks
 ---

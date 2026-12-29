@@ -2,8 +2,8 @@
 title: Banach space
 date: 2025-10-08
 update: 2026-04-27
-categories:
-  - writings
+blogs:
+  - mathematic
 tags:
   - functional analysis 
   - banach space

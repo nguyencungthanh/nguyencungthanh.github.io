@@ -1,12 +1,12 @@
 {{ $name := .Title }}
 
 
-{{/* For category term pages, prefer the explicit front-matter title from _index.md */}}
-{{ if and (eq .Kind "term") (eq .Data.Singular "category") }}
+{{/* Blog terms use their front-matter titles. Other terms include the taxonomy name. */}}
+{{ if and (eq .Kind "term") (eq .Data.Singular "blog") }}
   {{ with .Params.title }}
     {{ $name = . }}
   {{ end }}
-{{ else if and (eq .Kind "term") (ne .Data.Singular "category") }}
+{{ else if eq .Kind "term" }}
   {{ with .Data.Singular }}
     {{ $name = printf "%s: %s" (humanize .) $name }}
   {{ end }}

@@ -1,8 +1,8 @@
 ---
 title: Academic Crisis at Prestigious American Universities
 date: 2026-05-24
-categories:
-  - random-thought 
+blogs:
+  - random-thought
 tags:
   - American Universities
   - Academic Crisis 

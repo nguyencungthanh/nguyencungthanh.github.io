@@ -1,6 +1,6 @@
 {{ define "main" }}
-  {{ $isRandomThought := in .Params.categories "random-thought" }}
-  {{ $isMathematics := or (in .Params.categories "writings") (in .Params.categories "projects") }}
+  {{ $isRandomThought := in .Params.blogs "random-thought" }}
+  {{ $isMathematics := or (in .Params.blogs "mathematic") (in .Params.blogs "project") }}
   {{ $isMultilingual := and $isRandomThought (strings.Contains .Content "data-post-lang=") }}
   <article class='h-entry {{ if eq .Section "posts" }}post-with-toc{{ end }}{{ if $isRandomThought }} random-thought-post{{ end }}{{ if $isMathematics }} mathematics-post{{ end }}{{ if $isMultilingual }} multilingual-post{{ end }}'>
     {{- partialCached "post/header" (dict "Listing" false "Page" .) .Permalink false -}}

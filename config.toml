@@ -16,11 +16,11 @@ printPathWarnings = true
 
 [taxonomies]
   tag = 'tags'
-  category = 'categories'
+  blog = 'blogs'
 
 [permalinks]
   tags = '/tags/:slug/'
-  categories = '/categories/:slug/'
+  blogs = '/blogs/:slug/'
   posts = '/:year/:month/:day/:slug/'
 
 [markup]
@@ -42,15 +42,15 @@ printPathWarnings = true
   weight = 1
 [[menu.main]]
   name = '♾️ Mathematic Blog'
-  pageRef = '/categories/writings'
+  pageRef = '/blogs/mathematic'
   weight = 2
 [[menu.main]]
   name = '🖥️ CS & AI'
-  pageRef = '/categories/projects'
+  pageRef = '/blogs/project'
   weight = 3
 [[menu.main]]
   name = '💭 Random Thoughts'
-  pageRef = '/categories/random-thought'
+  pageRef = '/blogs/random-thought'
   weight = 4
 [[menu.main]]
   name = '🌈 More'

@@ -1,5 +1,5 @@
 {{ $pages := .Pages }}
 {{ if .IsHome }}
-  {{ $pages = where .Site.RegularPages "Params.categories" "intersect" (slice "writings") }}
+  {{ $pages = where .Site.RegularPages "Params.blogs" "intersect" (slice "mathematic") }}
 {{ end }}
 {{ return $pages }}

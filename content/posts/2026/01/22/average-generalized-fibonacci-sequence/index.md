@@ -1,8 +1,8 @@
 ---
 title: Average of Generalized Fibonacci Sequence
 date: 2026-01-22
-categories:
-  - writings
+blogs:
+  - mathematic
 tags:
   - Integer Sequence
 ---

@@ -2,6 +2,6 @@
 title: Projects Archive
 noIndex: true
 layout: tabular
-layoutPage: /categories/projects/
+layoutPage: /blogs/project/
 url: /projects/archive/
 ---

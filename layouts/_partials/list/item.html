@@ -1,5 +1,5 @@
 {{ $isLong := strings.Contains .RawContent "<!--more-->" }}
-{{ $isTechnical := or (in .Params.categories "writings") (in .Params.categories "projects") }}
+{{ $isTechnical := or (in .Params.blogs "mathematic") (in .Params.blogs "project") }}
 <article class='h-entry card{{ if $isTechnical }} mathematics-card{{ end }}'>
   {{- partialCached "post/header" (dict "Listing" true "Page" .) .Permalink true -}}
   {{- if $isLong }}

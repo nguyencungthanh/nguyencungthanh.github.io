@@ -4,16 +4,14 @@ nav {
   overflow: hidden;
 }
 
-nav a,
-nav label {
+nav a {
   flex-grow: 1;
   padding: var(--hms);
   text-align: center;
   text-decoration: none;
 }
 
-nav a:hover,
-nav label:hover {
+nav a:hover {
   background-color: var(--fg);
 }
 
@@ -25,6 +23,27 @@ nav a[aria-disabled='true'] {
 nav a[aria-current='page'] {
   background-color: var(--fg);
   font-weight: 700;
+}
+
+#navbar-links {
+  display: flex;
+  flex: 1;
+}
+
+#navbar-toggle {
+  display: none;
+  width: 100%;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  font: inherit;
+  text-align: left;
+}
+
+#navbar-toggle:focus-visible,
+#navbar-links a:focus-visible {
+  outline: 2px solid var(--c);
+  outline-offset: -2px;
 }
 
 

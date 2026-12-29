@@ -2,8 +2,8 @@
 title: Real Analytic Function in Hilbert space
 date: 2026-04-29
 # update: 2026-04-27
-categories:
-  - writings
+blogs:
+  - mathematic
 tags:
   - functional analysis 
   - tensor

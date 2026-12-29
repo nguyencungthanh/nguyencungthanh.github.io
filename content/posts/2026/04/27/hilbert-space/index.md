@@ -2,8 +2,8 @@
 title: Hilbert Space 
 date: 2026-04-27
 # update: 2026-04-27
-categories:
-  - writings
+blogs:
+  - mathematic
 tags:
   - functional analysis 
   - hilbert space

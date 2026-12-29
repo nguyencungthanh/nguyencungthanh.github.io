@@ -29,13 +29,14 @@
   }
 
   #navbar,
-  #navbar label,
-  #toggler:checked+#navbar a {
+  #navbar-links,
+  #navbar-links a,
+  #navbar-toggle:not([hidden]) {
     display: block;
     text-align: left;
   }
 
-  #navbar a,
+  #navbar-toggle[aria-expanded='false']:not([hidden]) + #navbar-links,
   #header form input {
     display: none;
   }

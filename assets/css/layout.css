@@ -63,10 +63,6 @@
   margin-left: calc(var(--ls) * -1);
 }
 
-#navbar label {
-  display: none;
-}
-
 
 /* 7. LAYOUT — CONTAINER & FLOAT HELPERS */
 .container {

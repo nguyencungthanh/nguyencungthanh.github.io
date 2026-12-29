@@ -1,8 +1,8 @@
 ---
 title: Article Title
 date: {{ .Date }}
-categories:
-- writings
+blogs:
+- mathematic
 tags:
 - example
 ---

@@ -1,8 +1,8 @@
 ---
 title: Name
 date: {{ .Date }}
-categories:
-- writings
+blogs:
+- mathematic
 tags:
 - reviews
 - book reviews

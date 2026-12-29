@@ -33,6 +33,23 @@ function setupTheme() {
 
 setupTheme()
 
+function setupMobileMenu() {
+  const toggle = document.getElementById('navbar-toggle')
+  if (!toggle) return
+
+  const isExpanded = () => toggle.getAttribute('aria-expanded') === 'true'
+  toggle.addEventListener('click', () => {
+    toggle.setAttribute('aria-expanded', String(!isExpanded()))
+  })
+  toggle.closest('nav').addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !isExpanded() || !toggle.getClientRects().length) return
+    event.preventDefault()
+    toggle.setAttribute('aria-expanded', 'false')
+    toggle.focus()
+  })
+  toggle.hidden = false
+}
+
 function addEmoji() {
   const today = new Date()
   const month = today.getMonth() + 1
@@ -118,6 +135,7 @@ function setupPreview() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  setupMobileMenu()
   addEmoji()
   parseEmojis()
   setupPreview()

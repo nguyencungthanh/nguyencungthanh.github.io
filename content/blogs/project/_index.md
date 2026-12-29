@@ -1,6 +1,7 @@
 ---
 title: Projects
 description: My blog projects.
+slug: project
 aliases:
   - /projects
 ---

@@ -61,7 +61,7 @@ nguyencungthanh.github.io/
 │   ├── resume/              #   Resume page
 │   ├── search/              #   Search page
 │   ├── grade-calculator/    #   Grade calculator tool
-│   ├── categories/          #   Category landing pages (writings, projects)
+│   ├── blogs/               #   Mathematic, project, and random-thought pages
 │   ├── tags/                #   Tag taxonomy pages
 │   ├── writings-archive/    #   Full writings archive
 │   └── projects-archive/    #   Full projects archive
@@ -72,8 +72,8 @@ nguyencungthanh.github.io/
 │   ├── single.html          #   Single post layout (with TOC sidebar for posts)
 │   ├── list.html            #   Section list layout
 │   ├── tabular.html         #   Archive grouped-list layout
-│   ├── taxonomy.html        #   Tag/category index layout
-│   ├── term.html            #   Individual tag/category layout
+│   ├── taxonomy.html        #   Taxonomy index layout
+│   ├── term.html            #   Individual tag and blog pages
 │   ├── search.html          #   Search page layout
 │   ├── 404.html             #   Not-found page
 │   ├── _partials/           #   Reusable template partials
@@ -215,9 +215,8 @@ This creates: `content/posts/YYYY/MM/DD/my-post-slug/index.md`
 ---
 title: "Post Title"           # Required
 date: 2026-04-30T00:00:00+07:00  # Required
-categories:
-  - writings                  # Use "writings" for math/blog posts
-  - projects                  # Use "projects" for project posts
+blogs:
+  - mathematic                # Also available: project, random-thought
 tags:
   - mathematics
   - analysis
@@ -228,10 +227,11 @@ update: "2026-05-01"          # Optional: last-modified date (YYYY-MM-DD)
 
 ### Content organization rules
 
-| Category    | Purpose                           | Shows in menu         |
-|-------------|-----------------------------------|-----------------------|
-| `writings`  | Math/academic blog posts          | ♾️ Mathematic Blog   |
-| `projects`  | Algorithm/coding projects         | 🖥️ Algorithm Project |
+| Blog              | Purpose                   | Menu item            |
+|-------------------|---------------------------|----------------------|
+| `mathematic`      | Math and academic posts   | ♾️ Mathematic Blog   |
+| `project`         | Algorithm and coding posts | 🖥️ CS & AI          |
+| `random-thought`  | Personal reflections      | 💭 Random Thoughts   |
 
 ### Post URL structure
 
@@ -406,16 +406,18 @@ To add a new menu item, append a new `[[menu.main]]` block and assign a unique `
 
 Two taxonomies are active:
 
-| Taxonomy   | URL pattern          | Used for                    |
-|------------|----------------------|-----------------------------|
-| `tags`     | `/tags/:slug/`       | Topic tags on posts         |
-| `categories`| `/categories/:slug/`| Section grouping (writings, projects) |
+| Taxonomy | URL pattern     | Used for                                     |
+|----------|-----------------|----------------------------------------------|
+| `tags`   | `/tags/:slug/`  | Topic tags on posts                           |
+| `blogs`  | `/blogs/:slug/` | Mathematic, Project, and Random Thought posts |
+
+The main menu links directly to each blog page.
 
 Add them in post front matter:
 
 ```yaml
-categories:
-  - writings
+blogs:
+  - mathematic
 tags:
   - hilbert-space
   - functional-analysis

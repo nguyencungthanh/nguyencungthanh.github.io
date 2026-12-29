@@ -55,9 +55,8 @@ display order; see [Adding publications](docs/PUBLICATIONS.md#selected-publicati
 ---
 title: "Your Post Title"
 date: 2026-04-30T00:00:00+07:00
-categories:
-  - writings    # math/blog posts → appears in "Mathematic Blog"
-  - projects    # coding projects → appears in "Algorithm Project"
+blogs:
+  - mathematic  # also available: project, random-thought
 tags:
   - mathematics
   - analysis
@@ -119,15 +118,15 @@ draft: false    # set true to hide from production build
 - **Search** — Full-text search powered by a JSON index
 - **Atom + JSON feeds** — Subscribe at `/feed.xml` or `/feed.json`
 - **Dark mode** — System preference with a manual override
-- **Taxonomy** — Posts organized by `tags` and `categories`
+- **Taxonomy** — Posts organized by `tags` and `blogs`
 
 ### Algorithm Project decorations
 
-The projects category uses the `cs-ai-decorations` shortcode to render K-Means,
+The `project` blog uses the `cs-ai-decorations` shortcode to render K-Means,
 kernel SVM, the kernel trick, A* search, and maze generation. Their models and
 renderers live in `assets/js/decorations/`; static fallbacks are in
 `layouts/_partials/decorations/`. Colors and responsive placement live in
-`content/categories/projects/styles.css`. The shared
+`content/blogs/project/styles.css`. The shared
 `assets/js/decorations/visibility.js` pauses animations offscreen and in hidden tabs;
 CSS also respects the visitor's reduced-motion preference.
 
@@ -138,7 +137,7 @@ for prose. Literata is the interface, general reading, and heading font,
 including Random Thought. MathJax retains its TeX SVG
 rendering for formulas.
 
-The writings category uses the `mathematics-decorations` shortcode for an Euler
+The `mathematic` blog uses the `mathematics-decorations` shortcode for an Euler
 helix with real/imaginary projections and separate x/y Fourier epicycles that
 trace the hat tile from *An aperiodic monotile*.
 A small Canvas 2D renderer caches static geometry and shares a
